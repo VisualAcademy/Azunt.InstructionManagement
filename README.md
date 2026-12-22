@@ -8,6 +8,26 @@ This package follows the same structure as `Azunt.ConclusionManagement` and `Azu
 - `Azunt.SqlServer`: SQL Server Database Project containing the `Instructions` table
 - `Azunt.Web`: Blazor Server test web app using EF Core In-Memory by default
 
+## Supported frameworks
+
+Build and pack the library with the .NET 11 SDK. The package includes all three targets. The sample Azunt.Web app runs on .NET 10.
+
+| Target | EF Core / InMemory / SqlServer | Microsoft.Data.SqlClient |
+| --- | --- | --- |
+| net8.0 | 8.0.34 | 6.1.8 |
+| net10.0 | 10.0.16 | 6.1.8 |
+| net11.0 | 11.0.1 | 7.1.2 |
+
+With the default registration, calls without a connection use the shared in-process InMemory store. Pass a stable name such as `InMemory:TenantA` on every call to isolate a tenant's test data. In SQL Server mode, calls use the configured connection unless a tenant connection string is supplied.
+
+EF Core generates SQL at compatibility level 150 without altering the database. For connection-string authentication via Microsoft Entra ID with SqlClient 7, reference `Microsoft.Data.SqlClient.Extensions.Azure` in the host app.
+
+From the repository root, run
+
+```bash
+dotnet pack src/Azunt.InstructionManagement/Azunt.InstructionManagement/Azunt.InstructionManagement.csproj -c Release
+```
+
 ## Projects
 
 ```txt

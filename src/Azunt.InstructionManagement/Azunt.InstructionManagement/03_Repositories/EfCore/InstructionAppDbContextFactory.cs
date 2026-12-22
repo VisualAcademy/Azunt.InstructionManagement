@@ -112,7 +112,7 @@ public class InstructionAppDbContextFactory
         }
 
         var options = new DbContextOptionsBuilder<InstructionAppDbContext>()
-            .UseSqlServer(connectionString)
+            .UseSqlServer(connectionString, sql => sql.UseCompatibilityLevel(150))
             .Options;
 
         return new InstructionAppDbContext(options);

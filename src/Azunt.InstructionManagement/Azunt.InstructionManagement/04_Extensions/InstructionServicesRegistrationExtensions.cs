@@ -88,7 +88,7 @@ public static class InstructionServicesRegistrationExtensions
                 }
 
                 services.AddDbContext<InstructionAppDbContext>(
-                    options => options.UseSqlServer(connectionString),
+                    options => options.UseSqlServer(connectionString, sql => sql.UseCompatibilityLevel(150)),
                     dbContextLifetime);
 
                 services.AddTransient(_ => new InstructionAppDbContextFactory(connectionString));

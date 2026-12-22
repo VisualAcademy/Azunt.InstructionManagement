@@ -1,12 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFramework>net8.0</TargetFramework>
+        <TargetFrameworks>net8.0;net10.0;net11.0</TargetFrameworks>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
 
         <!-- 버전 정보 -->
-        <VersionPrefix>1.0.0</VersionPrefix>
+        <VersionPrefix>1.0.1</VersionPrefix>
         <VersionSuffix></VersionSuffix>
 
         <!-- NuGet 메타데이터 -->
@@ -27,21 +27,44 @@
 
         <!-- NuGet package files -->
         <PackageReadmeFile>README.md</PackageReadmeFile>
+        <PackageReleaseNotes>Targets .NET 8, 10 and 11 with matching EF Core providers and preserves InMemory and per-tenant connections.</PackageReleaseNotes>
         <PackageLicenseFile>LICENSE</PackageLicenseFile>
     </PropertyGroup>
 
+    <PropertyGroup Condition="'$(TargetFramework)' == 'net8.0'">
+        <EfCoreVersion>8.0.34</EfCoreVersion>
+        <SqlClientVersion>6.1.8</SqlClientVersion>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(TargetFramework)' == 'net10.0'">
+        <EfCoreVersion>10.0.16</EfCoreVersion>
+        <SqlClientVersion>6.1.8</SqlClientVersion>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0'">
+        <EfCoreVersion>11.0.1</EfCoreVersion>
+        <SqlClientVersion>7.1.2</SqlClientVersion>
+    </PropertyGroup>
+
     <ItemGroup>
-        <!-- Dul.dll은 사용하지 않습니다. ArticleSet/FilterOptions는 이 패키지 내부의 경량 타입을 사용합니다. -->
         <PackageReference Include="Azunt" Version="1.2.3" />
-        <PackageReference Include="Dapper" Version="2.1.79" />
-        <PackageReference Include="DocumentFormat.OpenXml" Version="3.0.2" />
-        <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.0" />
-        <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="8.0.0" />
-        <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.0" />
-        <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="8.0.0" />
+        <PackageReference Include="Dapper" Version="2.1.100" />
+        <PackageReference Include="DocumentFormat.OpenXml" Version="3.5.1" />
+        <PackageReference Include="Microsoft.Data.SqlClient" Version="$(SqlClientVersion)" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore" Version="$(EfCoreVersion)" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="$(EfCoreVersion)" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="$(EfCoreVersion)" />
     </ItemGroup>
 
-
+    <ItemGroup Condition="'$(TargetFramework)' == 'net8.0'">
+        <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="8.0.0" />
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="8.0.2" />
+        <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.3" />
+    </ItemGroup>
+    <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+        <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.16" />
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.16" />
+        <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.16" />
+    </ItemGroup>
+    <!-- .NET 11 includes these abstractions in the shared framework. -->
 
     <!-- Include solution-root README and LICENSE in the NuGet package -->
     <ItemGroup>
